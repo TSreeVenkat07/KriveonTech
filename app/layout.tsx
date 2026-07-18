@@ -15,9 +15,40 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "KriveonTech",
+  url: "https://kriveontech.in",
+  logo: "https://kriveontech.in/logo.png",
+  description: "Transforming Research into Real-World Engineering Solutions.",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL('https://kriveontech.in'),
   title: "KriveonTech | Premium Software Engineering",
   description: "Transforming Research into Real-World Engineering Solutions.",
+  keywords: [
+    "KriveonTech",
+    "Software Engineering",
+    "Web Development",
+    "AI Solutions",
+    "Tech Startup",
+    "Premium Software"
+  ],
+  openGraph: {
+    title: "KriveonTech | Premium Software Engineering",
+    description: "Transforming Research into Real-World Engineering Solutions.",
+    url: 'https://kriveontech.in',
+    siteName: 'KriveonTech',
+    locale: 'en_IN',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "KriveonTech | Premium Software Engineering",
+    description: "Transforming Research into Real-World Engineering Solutions.",
+  },
 };
 
 export default function RootLayout({
@@ -31,6 +62,10 @@ export default function RootLayout({
       className={`dark ${geistSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans text-foreground bg-background">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <Navbar />
         <main className="flex-grow pt-20">
           {children}
